@@ -1,0 +1,35 @@
+# 6. An organization considers employees for promotion based on the following conditions:
+# • Minimum five years of experience.
+# • Completion of mandatory training.
+# • Performance rating of at least 4.
+# Employee Experience (Years) Training Rating
+# Ravi 6 Completed 5
+# Priya 3 Completed 4
+# Kumar 8 Not Completed 5
+# Meena 7 Completed 4
+# a) Represent the employee information as logical facts.
+# b) Define a logical rule for promotion eligibility.
+# c) Write a query to retrieve employees eligible for promotion.
+
+from pyDatalog import pyDatalog
+
+pyDatalog.create_terms("exp , training, rating, eligible, X,E,R")
+
++exp("ravi",6)
++exp("priya",3)
++exp("kumar",8)
++exp("meena",7)
+
++training("ravi","completed")
++training("priya","completed")
++training("kumar","not completed")
++training("meena","completed")
+
++rating("ravi",5)
++rating("priya",4)
++rating("kumar",5)
++rating("meena",4)
+
+eligible(X) <= exp(X,E) & (E>=5) & training(X,"completed") & rating(X,R) & (R>=4)
+
+print(eligible(X))
